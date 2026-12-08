@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en-US">
+<!--
+    Copyright (c) 1999-2026 by the D Language Foundation
+    All Rights Reserved.
+    https://dlang.org/foundation_overview.html
+  -->
+<head>
+<meta charset="utf-8">
+<meta name="keywords" content="D programming language">
+<meta name="description" content="D Programming Language">
+<title>Version 1.6.0 - D Programming Language</title>
+
+<link rel="stylesheet" href="css/codemirror.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+<link rel="shortcut icon" href="favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.1, maximum-scale=10.0">
+
+</head>
+<body id='Version 1.6.0' class='visuald'>
+<script type="text/javascript">document.body.className += ' have-javascript'</script>
+<div id="top"><div class="helper"><div class="helper expand-container">    <div class="logo"><a href="https://www.dlang.org"><img id="logo" alt="D Logo" src="images/dlogo.svg"></a></div>
+    <a href="https://www.dlang.org/menu.html" title="Menu" class="hamburger expand-toggle"><span>Menu</span></a>
+    
+<div id="cssmenu"><ul>    <li><a href='https://tour.dlang.org'><span>Learn</span></a></li>
+    <li class='expand-container'><a class='expand-toggle' href='https://www.dlang.org/documentation.html'><span>Documentation</span></a>
+      
+<ul class='expand-content'>    <li><a href='https://www.dlang.org/spec/spec.html'>Language Reference</a></li>
+    <li><a href='https://www.dlang.org/phobos/index.html'>Library Reference</a></li>
+    <li><a href='https://www.dlang.org/dmd.html'>Command-line Reference</a></li>
+    <li class="menu-divider"><a href='https://www.dlang.org/comparison.html'>Feature Overview</a></li>
+    <li><a href='https://www.dlang.org/articles.html'>Articles</a></li>
+ </ul></li>
+    <li><a href='https://www.dlang.org/download.html'><span>Downloads</span></a></li>
+    <li><a href='https://code.dlang.org'><span>Packages</span></a></li>
+    <li class='expand-container'><a class='expand-toggle' href='https://www.dlang.org/community.html'><span>Community</span></a>
+      
+<ul class='expand-content'>    <li><a href='https://dlang.org/blog'>Blog</a></li>
+    <li><a href='https://www.dlang.org/orgs-using-d.html'>Orgs using D</a></li>
+    <li><a href='https://twitter.com/search?q=%23dlang'>Twitter</a></li>
+    <li><a href='https://www.dlang.org/calendar.html'>Calendar</a></li>
+    <li class="menu-divider"><a href='https://forum.dlang.org'>Forums</a></li>
+    <li><a href='irc://irc.freenode.net/d'>IRC</a></li>
+    <li><a href='https://wiki.dlang.org'>Wiki</a></li>
+    <li class="menu-divider"><a href='https://github.com/dlang'>GitHub</a></li>
+    <li><a href='https://www.dlang.org/bugstats.html'>Issues</a></li>
+    <li><a href='https://wiki.dlang.org/Get_involved'>Get involved</a></li>
+    <li class="menu-divider"><a href='https://www.dlang.org/foundation/contributors.html'>Contributors</a></li>
+    <li><a href='https://www.dlang.org/foundation/index.html'>Foundation</a></li>
+    <li><a href='https://www.dlang.org//security.html'>Security Team</a></li>
+    <li><a href='https://www.dlang.org/foundation/donate.html'>Donate</a></li>
+    <li><a href='https://www.dlang.org/foundation/sponsors.html'>Sponsors</a></li>
+ </ul></li>
+    <li class='expand-container'><a class='expand-toggle' href='https://www.dlang.org/resources.html'><span>Resources</span></a>
+      
+<ul class='expand-content'>    <li><a href='https://tour.dlang.org'>Tour</a></li>
+    <li><a href='https://wiki.dlang.org/Books'>Books</a></li>
+    <li><a href='https://wiki.dlang.org/Tutorials'>Tutorials</a></li>
+    <li class="menu-divider"><a href='https://wiki.dlang.org/Development_tools'>Tools</a></li>
+    <li><a href='https://wiki.dlang.org/Editors'>Editors</a></li>
+    <li><a href='https://wiki.dlang.org/IDEs'>IDEs</a></li>
+    <li><a href='https://run.dlang.io'>run.dlang.io</a></li>
+    <li><a href='https://rainers.github.io/visuald/visuald/StartPage.html'>Visual D</a></li>
+    <li class="menu-divider"><a href='https://www.dlang.org/acknowledgements.html'>Acknowledgments</a></li>
+    <li><a href='https://www.dlang.org/dstyle.html'>D Style</a></li>
+    <li><a href='https://www.dlang.org/glossary.html'>Glossary</a></li>
+    <li><a href='https://www.dlang.org/sitemap.html'>Sitemap</a></li>
+ </ul></li>
+</ul></div>
+    <div class="search-container expand-container">        <a href="https://www.dlang.org/search.html" class="expand-toggle" title="Search"><span>Search</span></a>
+        
+    <div id="search-box">        <form method="get" action="https://google.com/search">
+            <input type="hidden" id="domains" name="domains" value="dlang.org">
+            <input type="hidden" id="sourceid" name="sourceid" value="google-search">
+            <span id="search-query"><input id="q" name="q" placeholder="Search"></span><span id="search-dropdown"><span class="helper">                <select id="sitesearch" name="sitesearch" size="1">
+                    <option value="https://rainers.github.io/visuald/visuald">Visual D</option>
+                    <option value="dlang.org">dlang.org</option>
+                    <option  value="dlang.org/spec">Language</option>
+                    <option  value="dlang.org/phobos">Library</option>
+                    <option  value="forum.dlang.org">Forums</option>
+                    
+                </select>
+            </span></span><span id="search-submit"><button type="submit"><i class="fa fa-search"></i><span>go</span></button></span>
+        </form>
+    </div>
+    </div>
+</div></div></div>
+
+<div class="container">    <div class="subnav-helper"></div> <div class="subnav">
+    
+    <div class="head">        <h2>Visual D 1.5.0</h2>
+        <p class="subnav-duplicate">            <a href="StartPage.html">Home</a></p>
+    </div>
+    <ul>
+        <li><a href='StartPage.html'><span>Home</span></a></li>
+        <li><a href='https://github.com/dlang/visuald/releases'><span>Downloads</span></a></li>
+        <li><a href='Installation.html'><span>Installation</span></a></li>
+        <li class='expand-container open'><a class='expand-toggle' href='#'><span>Tour</span></a>
+        <ul class='expand-content'><li><a href='
+            Features.html'>Feature List</a></li><li><a href='
+            GlobalOptions.html'>Global Options</a></li><li><a href='
+            ProjectWizard.html'>Project Wizard</a></li><li><a href='
+            Editor.html'>Editor</a></li><li><a href='
+            Search.html'>Search Window</a></li><li><a href='
+            TokenReplace.html'>Token Replace</a></li><li><a href='
+            ProjectConfig.html'>Project Config</a></li><li><a href='
+            vcxproject.html'>VC Project Integration</a></li><li><a href='
+            DubIntegration.html'>DUB Integration</a></li><li><a href='
+            CppConversion.html'>C++ to D</a></li><li><a href='
+            Debugging.html'>Debugging</a></li><li><a href='
+            CtfeDebugging.html'>CTFE Debugging</a></li><li><a href='
+            CompileCommands.html'>Compile Commands</a></li><li><a href='
+            Profiling.html'>Profiling</a></li><li><a href='
+            Coverage.html'>Code Coverage</a></li><li><a href='
+            DustMite.html'>DustMite Integration</a></li><li><a href='
+            BrowseInfo.html'>Browse Info
+        </a></li></ul></li>
+        <li><a href='VersionHistory.html'><span>Version History</span></a></li>
+        <li><a href='KnownIssues.html'><span>Known Issues</span></a></li>
+        <li><a href='BuildFromSource.html'><span>Building from Source</span></a></li>
+    </ul>
+</div>
+    <div class="hyphenate" id="content">        
+<div id="tools"><div >	<div class="tip smallprint">		<a href="https://issues.dlang.org/enter_bug.cgi?bug_file_loc=http%3A%2F%2Fdlang.org/&amp;component=visuald&amp;op_sys=All&amp;priority=P3&amp;product=D&amp;rep_platform=All&amp;short_desc=%5BVersion 1.6.0%5D&amp;version=D2&amp;bug_severity=enhancement">Report a bug</a>
+		<div >			If you spot a problem with this page, click here to create a Bugzilla issue.
+		</div>
+	</div>
+	<div class="tip smallprint">		<a href="https://github.com/dlang/visuald/edit/master/doc\news16.dd">Improve this page</a>
+		<div >			Quickly fork, edit online, and submit a pull request for this page.
+			Requires a signed-in GitHub account. This works well for small changes.
+			If you'd like to make larger changes you may want to consider using
+			a local clone.
+		</div>
+	</div>
+</div></div>
+        <h1>Version 1.6.0</h1>
+        
+        
+
+<p>Version 1.6.0 of Visual D brings two headline features: a debugger for code
+that the compiler evaluates at compile time, and integration of the
+<a href="https://dub.pm">dub</a> package manager into the Visual C/C++ project
+integration. This page details these and the other improvements of the release.
+See the <a href="VersionHistory.html">version history</a> for the complete list of changes.</p>
+
+<h2>The CTFE debugger</h2>
+
+<p>The D compiler evaluates a lot of code while it compiles: manifest constants,
+template arguments, array literals, and any function call the compiler can perform
+at compile time (CTFE). So far, the only way to watch this happen was to sprinkle
+a program with <span class="d_inlinecode donthyphenate notranslate">pragma(msg)</span> calls. The new CTFE debugger replaces that:
+it runs the semantic server like the compiler, but stops at breakpoints you set
+in the editor when the statement or condition is evaluated.</p>
+
+<p>Open a source file, place a breakpoint on a statement, and select
+<b>Visual D &gt; Start CTFE Debugger</b>. Visual Studio then starts a debug session
+that analyzes the file in the active editor and stops when the compiler interprets
+the line of the breakpoint. From there you can step through the compilation,
+inspect the call stack including template instantiations, look at the values of
+local variables and template arguments, expand struct, class and array values,
+and evaluate expressions in the Watch window.</p>
+
+	<div align="center"><img src="images/ctfe_debugger.png" width="90%"/></div>
+
+<p>This is especially useful for understanding what templates do: a step into a
+template call shows the instantiation on the call stack, and the locals window
+displays the template arguments together with the variables of the instantiated
+function. Breakpoints even work on conditions: a <span class="d_inlinecode donthyphenate notranslate">static if</span>, a
+<span class="d_inlinecode donthyphenate notranslate">static assert</span>, or a template constraint stops when that condition is
+evaluated, and conditional breakpoints can use the names the interpreter knows.</p>
+
+<p>The debugger uses the same compiler options as the editor, including the
+resolved <a href="DubIntegration.html">DUB packages</a> of the project the file
+belongs to, so it can interpret files that use packages. There are still
+limitations - the values are read-only, since the compiler has already computed
+them - but for understanding template heavy code it is second to nothing.
+See the <a href="CtfeDebugging.html">CTFE debugger documentation</a> for all the details.</p>
+
+<h2>DUB integration</h2>
+
+<p>Visual D now integrates the dub package manager into the
+<a href="vcxproject.html">Visual C/C++ project integration</a>. Declare your dependencies
+in a <span class="d_inlinecode donthyphenate notranslate">dub.json</span> or <span class="d_inlinecode donthyphenate notranslate">dub.sdl</span> file next to the project file, and they become
+part of the build: before compiling, dub is queried for the import paths and
+version identifiers of the resolved packages, and the package sources are
+compiled together with your project.</p>
+
+	<div align="center"><img src="images/dubpackages.png" width="80%"/></div>
+
+<p>The new "Dub Packages" tool window lists the dependencies of the manifest
+with the versions resolved by dub, and can add, remove and upgrade packages, or
+search the package registry for new ones. The resolved dependencies are also
+used by the language service and the debugging tools, so package symbols can be
+navigated into just like the rest of the project. See the
+<a href="DubIntegration.html">DUB integration documentation</a> for the details.</p>
+
+<h2>DCompute support</h2>
+
+<p>The new "DCompute application" project template creates a console application
+with GPU compute kernels. The kernels are compiled with the LDC option
+<span class="d_inlinecode donthyphenate notranslate">-mdcompute-targets</span> (LDC 1.43 or later), and a new "DCompute" page on the LDC
+compiler property pages configures the targets, the kernel file prefix and whether
+the kernel code is embedded into the executable. The template uses the
+"<span class="d_inlinecode donthyphenate notranslate">dcompute</span>" dub package for the host code.</p>
+
+<h2>Other improvements</h2>
+
+<ul> <li>The symbol search is now integrated with the "Code Search" windows
+   (Ctrl+T and Ctrl+,) of Visual Studio 2022 and later, and the results show the
+   arguments of functions and constructors.</li>
+ <li>The browse information of the runtime libraries is now written to files named
+   after the compiler and its version, and is generated automatically when a
+   different compiler is selected.</li>
+ <li>"Compile and Disassemble" now shows the disassembly in a tool window of its
+   own that follows the source line being viewed.</li>
+ <li>Custom tool windows (symbol search, token search/replace, C++ conversion
+   wizard) now follow the theme set in the IDE.</li>
+ <li>New commands convert a project or a whole solution from the old
+   .visualdproj format to .vcxproj.</li>
+</ul>
+
+<p>The prerelease installer can be downloaded from the
+<a href="https://github.com/dlang/visuald/releases">release page</a>. Please try it
+out and report any issues you find in the
+<a href="https://github.com/dlang/visuald/issues">issue tracker</a>.</p>
+
+
+        <div class="smallprint" id="copyright">Copyright &copy; 1999-2026 by the <a href="https://www.dlang.org/foundation_overview.html">D Language Foundation</a> | Page generated by
+<a href="https://www.dlang.org/spec/ddoc.html">Ddoc</a> on Tue Dec  8 13:38:05 2026
+ </div>
+    </div>
+</div>
+
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+    <script type="text/javascript">window.jQuery || document.write('\x3Cscript src="js/jquery-1.7.2.min.js">\x3C/script>');</script>
+    <script type="text/javascript" src="js/dlang.js"></script>
+    
+    <script type="text/javascript" src="js/codemirror-compressed.js"></script>
+    <script type="text/javascript" src="js/run.js"></script>
+
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+</body>
+</html>

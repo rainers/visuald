@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en-US">
+<!--
+    Copyright (c) 1999-2026 by the D Language Foundation
+    All Rights Reserved.
+    https://dlang.org/foundation_overview.html
+  -->
+<head>
+<meta charset="utf-8">
+<meta name="keywords" content="D programming language">
+<meta name="description" content="D Programming Language">
+<title>DUB Integration - D Programming Language</title>
+
+<link rel="stylesheet" href="css/codemirror.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+<link rel="shortcut icon" href="favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.1, maximum-scale=10.0">
+
+</head>
+<body id='DUB Integration' class='visuald'>
+<script type="text/javascript">document.body.className += ' have-javascript'</script>
+<div id="top"><div class="helper"><div class="helper expand-container">    <div class="logo"><a href="https://www.dlang.org"><img id="logo" alt="D Logo" src="images/dlogo.svg"></a></div>
+    <a href="https://www.dlang.org/menu.html" title="Menu" class="hamburger expand-toggle"><span>Menu</span></a>
+    
+<div id="cssmenu"><ul>    <li><a href='https://tour.dlang.org'><span>Learn</span></a></li>
+    <li class='expand-container'><a class='expand-toggle' href='https://www.dlang.org/documentation.html'><span>Documentation</span></a>
+      
+<ul class='expand-content'>    <li><a href='https://www.dlang.org/spec/spec.html'>Language Reference</a></li>
+    <li><a href='https://www.dlang.org/phobos/index.html'>Library Reference</a></li>
+    <li><a href='https://www.dlang.org/dmd.html'>Command-line Reference</a></li>
+    <li class="menu-divider"><a href='https://www.dlang.org/comparison.html'>Feature Overview</a></li>
+    <li><a href='https://www.dlang.org/articles.html'>Articles</a></li>
+ </ul></li>
+    <li><a href='https://www.dlang.org/download.html'><span>Downloads</span></a></li>
+    <li><a href='https://code.dlang.org'><span>Packages</span></a></li>
+    <li class='expand-container'><a class='expand-toggle' href='https://www.dlang.org/community.html'><span>Community</span></a>
+      
+<ul class='expand-content'>    <li><a href='https://dlang.org/blog'>Blog</a></li>
+    <li><a href='https://www.dlang.org/orgs-using-d.html'>Orgs using D</a></li>
+    <li><a href='https://twitter.com/search?q=%23dlang'>Twitter</a></li>
+    <li><a href='https://www.dlang.org/calendar.html'>Calendar</a></li>
+    <li class="menu-divider"><a href='https://forum.dlang.org'>Forums</a></li>
+    <li><a href='irc://irc.freenode.net/d'>IRC</a></li>
+    <li><a href='https://wiki.dlang.org'>Wiki</a></li>
+    <li class="menu-divider"><a href='https://github.com/dlang'>GitHub</a></li>
+    <li><a href='https://www.dlang.org/bugstats.html'>Issues</a></li>
+    <li><a href='https://wiki.dlang.org/Get_involved'>Get involved</a></li>
+    <li class="menu-divider"><a href='https://www.dlang.org/foundation/contributors.html'>Contributors</a></li>
+    <li><a href='https://www.dlang.org/foundation/index.html'>Foundation</a></li>
+    <li><a href='https://www.dlang.org//security.html'>Security Team</a></li>
+    <li><a href='https://www.dlang.org/foundation/donate.html'>Donate</a></li>
+    <li><a href='https://www.dlang.org/foundation/sponsors.html'>Sponsors</a></li>
+ </ul></li>
+    <li class='expand-container'><a class='expand-toggle' href='https://www.dlang.org/resources.html'><span>Resources</span></a>
+      
+<ul class='expand-content'>    <li><a href='https://tour.dlang.org'>Tour</a></li>
+    <li><a href='https://wiki.dlang.org/Books'>Books</a></li>
+    <li><a href='https://wiki.dlang.org/Tutorials'>Tutorials</a></li>
+    <li class="menu-divider"><a href='https://wiki.dlang.org/Development_tools'>Tools</a></li>
+    <li><a href='https://wiki.dlang.org/Editors'>Editors</a></li>
+    <li><a href='https://wiki.dlang.org/IDEs'>IDEs</a></li>
+    <li><a href='https://run.dlang.io'>run.dlang.io</a></li>
+    <li><a href='https://rainers.github.io/visuald/visuald/StartPage.html'>Visual D</a></li>
+    <li class="menu-divider"><a href='https://www.dlang.org/acknowledgements.html'>Acknowledgments</a></li>
+    <li><a href='https://www.dlang.org/dstyle.html'>D Style</a></li>
+    <li><a href='https://www.dlang.org/glossary.html'>Glossary</a></li>
+    <li><a href='https://www.dlang.org/sitemap.html'>Sitemap</a></li>
+ </ul></li>
+</ul></div>
+    <div class="search-container expand-container">        <a href="https://www.dlang.org/search.html" class="expand-toggle" title="Search"><span>Search</span></a>
+        
+    <div id="search-box">        <form method="get" action="https://google.com/search">
+            <input type="hidden" id="domains" name="domains" value="dlang.org">
+            <input type="hidden" id="sourceid" name="sourceid" value="google-search">
+            <span id="search-query"><input id="q" name="q" placeholder="Search"></span><span id="search-dropdown"><span class="helper">                <select id="sitesearch" name="sitesearch" size="1">
+                    <option value="https://rainers.github.io/visuald/visuald">Visual D</option>
+                    <option value="dlang.org">dlang.org</option>
+                    <option  value="dlang.org/spec">Language</option>
+                    <option  value="dlang.org/phobos">Library</option>
+                    <option  value="forum.dlang.org">Forums</option>
+                    
+                </select>
+            </span></span><span id="search-submit"><button type="submit"><i class="fa fa-search"></i><span>go</span></button></span>
+        </form>
+    </div>
+    </div>
+</div></div></div>
+
+<div class="container">    <div class="subnav-helper"></div> <div class="subnav">
+    
+    <div class="head">        <h2>Visual D 1.5.0</h2>
+        <p class="subnav-duplicate">            <a href="StartPage.html">Home</a></p>
+    </div>
+    <ul>
+        <li><a href='StartPage.html'><span>Home</span></a></li>
+        <li><a href='https://github.com/dlang/visuald/releases'><span>Downloads</span></a></li>
+        <li><a href='Installation.html'><span>Installation</span></a></li>
+        <li class='expand-container open'><a class='expand-toggle' href='#'><span>Tour</span></a>
+        <ul class='expand-content'><li><a href='
+            Features.html'>Feature List</a></li><li><a href='
+            GlobalOptions.html'>Global Options</a></li><li><a href='
+            ProjectWizard.html'>Project Wizard</a></li><li><a href='
+            Editor.html'>Editor</a></li><li><a href='
+            Search.html'>Search Window</a></li><li><a href='
+            TokenReplace.html'>Token Replace</a></li><li><a href='
+            ProjectConfig.html'>Project Config</a></li><li><a href='
+            vcxproject.html'>VC Project Integration</a></li><li><a href='
+            DubIntegration.html'>DUB Integration</a></li><li><a href='
+            CppConversion.html'>C++ to D</a></li><li><a href='
+            Debugging.html'>Debugging</a></li><li><a href='
+            CtfeDebugging.html'>CTFE Debugging</a></li><li><a href='
+            CompileCommands.html'>Compile Commands</a></li><li><a href='
+            Profiling.html'>Profiling</a></li><li><a href='
+            Coverage.html'>Code Coverage</a></li><li><a href='
+            DustMite.html'>DustMite Integration</a></li><li><a href='
+            BrowseInfo.html'>Browse Info
+        </a></li></ul></li>
+        <li><a href='VersionHistory.html'><span>Version History</span></a></li>
+        <li><a href='KnownIssues.html'><span>Known Issues</span></a></li>
+        <li><a href='BuildFromSource.html'><span>Building from Source</span></a></li>
+    </ul>
+</div>
+    <div class="hyphenate" id="content">        
+<div id="tools"><div >	<div class="tip smallprint">		<a href="https://issues.dlang.org/enter_bug.cgi?bug_file_loc=http%3A%2F%2Fdlang.org/&amp;component=visuald&amp;op_sys=All&amp;priority=P3&amp;product=D&amp;rep_platform=All&amp;short_desc=%5BDUB Integration%5D&amp;version=D2&amp;bug_severity=enhancement">Report a bug</a>
+		<div >			If you spot a problem with this page, click here to create a Bugzilla issue.
+		</div>
+	</div>
+	<div class="tip smallprint">		<a href="https://github.com/dlang/visuald/edit/master/doc\DubIntegration.dd">Improve this page</a>
+		<div >			Quickly fork, edit online, and submit a pull request for this page.
+			Requires a signed-in GitHub account. This works well for small changes.
+			If you'd like to make larger changes you may want to consider using
+			a local clone.
+		</div>
+	</div>
+</div></div>
+        <h1>DUB Integration</h1>
+        
+        
+
+<p>Visual D integrates the <a href="https://dub.pm">dub</a> package manager into the
+<a href="vcxproject.html">Visual C/C++ project integration</a>. Package dependencies are
+declared in a dub manifest that sits next to the project file, the same way NuGet
+dependencies sit in a package reference file, and they become part of the build: the
+sources of the required packages are compiled together with your project, so you don't
+have to build and link them separately.</p>
+
+<h2>Declaring dependencies</h2>
+
+<p>Create a <span class="d_inlinecode donthyphenate notranslate">dub.json</span> or <span class="d_inlinecode donthyphenate notranslate">dub.sdl</span> file in the directory of your .vcxproj
+project and list the packages you need, as described in the
+<a href="https://docs.dlang.org/dub/getting-started.html">dub documentation</a>. The
+integration picks up <span class="d_inlinecode donthyphenate notranslate">dub.json</span> in preference to <span class="d_inlinecode donthyphenate notranslate">dub.sdl</span> if both are present.
+The manifest does not have to declare the project itself, but the package must have
+source files, so its <span class="d_inlinecode donthyphenate notranslate">sourcePaths</span> have to cover the D sources of the project.</p>
+
+<p>dub resolves the dependencies (downloading missing packages into the package
+cache) and writes the resolved versions to <span class="d_inlinecode donthyphenate notranslate">dub.selections.json</span>, the lock file.
+This file should be checked into source control, so that everyone building the project
+gets the same package versions.</p>
+
+<h2>How the integration works</h2>
+
+<p>Before compiling, <span class="d_inlinecode donthyphenate notranslate">dub describe</span> is queried for the import paths and version
+identifiers of the (transitively) resolved packages. The import paths are added to the
+compiler options, the version identifiers are defined, and <span class="d_inlinecode donthyphenate notranslate">-i</span> is enabled so that
+the package sources are compiled as part of the project, unless the prebuilt libraries
+of the packages are linked instead (<span class="d_inlinecode donthyphenate notranslate">Link prebuilt DUB libraries</span> under Options).
+The output of dub is cached in the intermediate directory, so dub only runs again
+when the manifest or the lock file changed. The bin directory of the selected compiler
+is added to the PATH of the dub processes, so that packages with pre-generate commands
+that invoke the compiler or rdmd work as well.</p>
+
+<h2>Options</h2>
+
+<p>The "General" page of the DMD and LDC compiler property pages offers two options
+for the integration:</p>
+
+<ul>
+  <li>"<span class="d_inlinecode donthyphenate notranslate">Enable DUB integration</span>": resolve and compile the DUB package dependencies
+	  of the project as part of the build. Set it to false to switch the integration
+	  off, for example to build a project without network access.</li>
+  <li>"<span class="d_inlinecode donthyphenate notranslate">Link prebuilt DUB libraries</span>": link the prebuilt libraries of the DUB
+	  packages from the package cache instead of compiling their sources. This is only
+	  useful for packages that do not ship sources; by default the dependencies are
+	  compiled into the object files of the project.</li>
+</ul>
+
+<h2>Editor integration</h2>
+
+<p>The import paths and version identifiers of the resolved packages are not only
+passed to the compiler for the build. They are also used wherever Visual D analyzes a
+single source file, so that the DUB packages are visible to the editor and debugging
+tools as well:</p>
+
+<ul>
+  <li>The language service that provides code completion, tooltips, go to definition
+    and the code hierarchy resolves the symbols of the DUB packages, so that they can
+    be navigated into just like the rest of the project.</li>
+  <li>The <a href="CtfeDebugging.html">CTFE debugger</a> is started with the same import
+    paths and version identifiers, so that it can interpret files that use DUB
+    packages.</li>
+  <li>The <a href="CompileCommands.html">compile commands</a> "Compile and Run", "Compile
+    and Debug" and "Compile and Disassemble" add the dependencies of the active
+    project configuration to the command line.</li>
+</ul>
+
+<p>The dependencies are resolved the same way for all of these as for the build, and
+the result is cached, so that the packages are not looked up over and over again.</p>
+
+<h2>The Dub Packages window</h2>
+
+<p>The "Dub Packages..." command in the context menu of a project that has a
+dub.json or dub.sdl (and in the "D" menu when the solution contains such a project and
+no project is selected) opens the "Dub Packages" tool window. It lists the
+dependencies of that manifest with the versions resolved by dub, and can add, remove
+and upgrade packages, or search the package registry for new ones.</p>
+
+	<div align="center"><img src="images/dubpackages.png" width="80%"/></div>
+
+<p>A Source column tells whether a package is declared by the project, pulled in by
+its dependency graph, or only found in the registry. The search field filters the list
+by name and description; pressing Enter queries the package registry, which matches
+descriptions too. The packages of the project are listed in the order they have in the
+manifest, and adding or removing a package only edits its entry, leaving the order and
+the layout of the rest of the manifest alone.</p>
+
+<h2>MSBuild targets</h2>
+
+<p>The integration is implemented in the msbuild files <span class="d_inlinecode donthyphenate notranslate">dub.props</span> and
+<span class="d_inlinecode donthyphenate notranslate">dub.targets</span>, which are imported into every vcxproj project. Besides the build
+itself, these targets are available:</p>
+
+<ul>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubRestore</span>: downloads and resolves missing packages. It runs automatically
+	  before the build, but can also be invoked on its own.</li>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubUpgrade</span>: selects the latest versions matching the manifest and writes
+	  them to <span class="d_inlinecode donthyphenate notranslate">dub.selections.json</span>.</li>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubInfo</span>: shows the resolved dependencies: the manifest, the lock file, the
+	  package cache, and the import paths, version identifiers and libraries collected
+	  from the packages.</li>
+</ul>
+
+<h2>Advanced properties</h2>
+
+<p>The following project properties can be set in the project file to tweak the
+integration:</p>
+
+<ul>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubEnabled</span>: set to false to switch the DUB integration off for the project, i.e. the "<span class="d_inlinecode donthyphenate notranslate">Enable DUB integration</span>" option above.</li>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubLinkPrebuiltLibs</span>: set to true to link the prebuilt libraries of the packages instead of compiling their sources, i.e. the "<span class="d_inlinecode donthyphenate notranslate">Link prebuilt DUB libraries</span>" option above.</li>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubManifest</span>: the dependency manifest to use, <span class="d_inlinecode donthyphenate notranslate">dub.json</span> or
+	  <span class="d_inlinecode donthyphenate notranslate">dub.sdl</span> by default.</li>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubSelectionsFile</span>: the lock file, <span class="d_inlinecode donthyphenate notranslate">dub.selections.json</span> next to the
+	  manifest by default.</li>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubExe</span>: the dub executable. The one shipped with the selected D compiler
+	  is used by default.</li>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubArch</span>: the architecture passed to dub, derived from the project platform
+	  by default.</li>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubBuildType</span>: <span class="d_inlinecode donthyphenate notranslate">debug</span> or <span class="d_inlinecode donthyphenate notranslate">release</span>, derived from the debug setting of
+	  the project configuration by default.</li>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubImplicitImports</span>: set to false to not pass <span class="d_inlinecode donthyphenate notranslate">-i</span> to the compiler, i.e.
+	  to not compile the package sources into the project.</li>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubRestoreOnBuild</span>: set to false to keep the automatic package resolution
+	  from running before the build.</li>
+  <li><span class="d_inlinecode donthyphenate notranslate">DubPackageCache</span>: the dub package cache,
+	  <span class="d_inlinecode donthyphenate notranslate">%LOCALAPPDATA%\dub\packages</span> by default.</li>
+</ul>
+
+
+        <div class="smallprint" id="copyright">Copyright &copy; 1999-2026 by the <a href="https://www.dlang.org/foundation_overview.html">D Language Foundation</a> | Page generated by
+<a href="https://www.dlang.org/spec/ddoc.html">Ddoc</a> on Tue Dec  8 13:38:05 2026
+ </div>
+    </div>
+</div>
+
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+    <script type="text/javascript">window.jQuery || document.write('\x3Cscript src="js/jquery-1.7.2.min.js">\x3C/script>');</script>
+    <script type="text/javascript" src="js/dlang.js"></script>
+    
+    <script type="text/javascript" src="js/codemirror-compressed.js"></script>
+    <script type="text/javascript" src="js/run.js"></script>
+
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+</body>
+</html>
